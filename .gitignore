@@ -1,0 +1,14 @@
+# Dataset (raw large files)
+dataset/cha/
+dataset/video/
+dataset/wav/
+
+# Python
+__pycache__/
+*.pyc
+
+# Results / experiment outputs
+_result/
+
+# Mac
+.DS_Store
