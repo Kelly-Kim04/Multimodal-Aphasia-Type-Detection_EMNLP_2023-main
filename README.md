@@ -199,6 +199,14 @@ This notebook generates:
 - disfluency token performance figure
 - gender performance table
 - graph/no-graph learning curves from `_result/history/*.csv`
+- class balance and subtype distribution plots
+- normalized disfluency rate plots (aphasic vs control)
+- disfluency rates by aphasia subtype (counts and normalized rates)
+- modality and graph impact heatmap
+- modality ablation heatmaps
+- modality drop sensitivity charts
+- feature upgrade comparisons (wav2vec + motion)
+- control vs fluent (2-class) comparison
 
 ## Notes
 - Graph mode requires a compatible DGL install (`dgl==1.1.3` recommended here).
