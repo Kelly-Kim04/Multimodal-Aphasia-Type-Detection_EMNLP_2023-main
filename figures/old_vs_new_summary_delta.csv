@@ -1,0 +1,5 @@
+comparison,delta_accuracy,delta_macro_f1,delta_weighted_f1
+old: graph - nograph,0.04583333333333339,0.054251436472024794,0.04655126117623565
+new: graph - nograph,0.04583333333333339,0.054251436472024794,0.04655126117623565
+nograph: new - old,0.0,0.0,0.0
+graph: new - old,0.0,0.0,0.0

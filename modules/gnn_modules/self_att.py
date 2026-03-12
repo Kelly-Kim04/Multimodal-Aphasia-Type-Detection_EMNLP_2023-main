@@ -1,63 +1,75 @@
-import os
-import pandas as pd
-import numpy as np
-from pprint import pprint
-# torch:
-import torch
-from torch import nn
-import torch.nn.functional as F
-from tqdm import tqdm            
+import os 
+import pandas as pd 
+import numpy as np 
+from pprint import pprint 
+
+import torch 
+from torch import nn 
+import torch .nn .functional as F 
+from tqdm import tqdm 
 
 
-class Attention(nn.Module):
-    def __init__(self, device,hidden_size, batch_first=False):
-        super(Attention, self).__init__()
 
-        self.hidden_size = hidden_size
-        self.batch_first = batch_first
-        self.device = device
-        self.att_weights = nn.Parameter(torch.Tensor(1, hidden_size), requires_grad=True)
-        
-        stdv = 1.0 / np.sqrt(self.hidden_size)
-        for weight in self.att_weights:
-            nn.init.uniform_(weight, -stdv, stdv)
+"""
+Purpose: Model components (encoders, fusion layers, graph modules, attention).
+Terms: encoder = maps raw inputs to embeddings; projection = linear map to target dimension; fusion = combines modalities; graphuse = enable message passing across modalities.
+"""
 
-    def get_mask(self):
-        pass
+"""
+Self-attention helpers for sequence feature weighting.
+Purpose: compute attention weights over sequence steps and produce context-aware pooled representations.
+Key terms: attention weight = relative importance of a step; context vector = weighted sequence summary.
+"""
 
-    def forward(self, inputs):
-        if self.batch_first:
-            batch_size, max_len = inputs.size()[:2]
-        else:
-            max_len, batch_size = inputs.size()[:2]
+class Attention (nn .Module ):
+    def __init__ (self ,device ,hidden_size ,batch_first =False ):
+        super (Attention ,self ).__init__ ()
 
-        # apply attention layer
-        weights = torch.bmm(torch.tanh(inputs),
-                            self.att_weights  # (1, hidden_size)
-                            .permute(1, 0)  # (hidden_size, 1)
-                            .unsqueeze(0)  # (1, hidden_size, 1)
-                            .repeat(batch_size, 1, 1)  # (batch_size, hidden_size, 1)
-                            )
+        self .hidden_size =hidden_size 
+        self .batch_first =batch_first 
+        self .device =device 
+        self .att_weights =nn .Parameter (torch .Tensor (1 ,hidden_size ),requires_grad =True )
 
-        attentions = torch.softmax(F.relu(weights.squeeze()), dim=-1) #F.relu # , dim=-1
-        
-        # create mask based on the sentence lengths
-        mask = torch.ones(attentions.size(), requires_grad=True, device=inputs.device)
+        stdv =1.0 /np .sqrt (self .hidden_size )
+        for weight in self .att_weights :
+            nn .init .uniform_ (weight ,-stdv ,stdv )
+
+    def get_mask (self ):
+        pass 
+
+    def forward (self ,inputs ):
+        if self .batch_first :
+            batch_size ,max_len =inputs .size ()[:2 ]
+        else :
+            max_len ,batch_size =inputs .size ()[:2 ]
 
 
-        # apply mask and renormalize attention scores (weights)
-        masked = attentions * mask
-        _sums = masked.sum(-1).unsqueeze(-1)  # sums per row
+        weights =torch .bmm (torch .tanh (inputs ),
+        self .att_weights 
+        .permute (1 ,0 )
+        .unsqueeze (0 )
+        .repeat (batch_size ,1 ,1 )
+        )
 
-        attentions = masked.div(_sums)
+        attentions =torch .softmax (F .relu (weights .squeeze ()),dim =-1 )
 
-        if attentions.dim() == 1:
-            attentions = attentions.unsqueeze(1)
-            
-        # apply attention weights
-        weighted = torch.mul(inputs, attentions.unsqueeze(-1).expand_as(inputs))
 
-        # get the final fixed vector representations of the sentences
-        #representations = weighted.sum(1).squeeze()
+        mask =torch .ones (attentions .size (),requires_grad =True ,device =inputs .device )
 
-        return weighted, attentions
+
+
+        masked =attentions *mask 
+        _sums =masked .sum (-1 ).unsqueeze (-1 )
+
+        attentions =masked .div (_sums )
+
+        if attentions .dim ()==1 :
+            attentions =attentions .unsqueeze (1 )
+
+
+        weighted =torch .mul (inputs ,attentions .unsqueeze (-1 ).expand_as (inputs ))
+
+
+
+
+        return weighted ,attentions 

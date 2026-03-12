@@ -1,0 +1,4 @@
+Ablation,Macro-F1 (mean±std),Accuracy (mean±std),n_splits_found
+Full model (SGGE + MFE),0.6218 ± 0.1002,0.9206 ± 0.0273,5
+w/o SGGE (graph disabled),0.8790 ± 0.1635,0.9024 ± 0.1374,5
+w/o MFE (placeholder: requires dedicated run tag),N/A,N/A,0

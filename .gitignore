@@ -1,14 +1,16 @@
-# Dataset (raw large files)
-dataset/cha/
-dataset/video/
-dataset/wav/
+# Dataset and derived features (may contain sensitive medical info)
+dataset/
 
 # Python
 __pycache__/
 *.pyc
 
 # Results / experiment outputs
-_result/
+_result/*
+!_result/**/*.csv
 
 # Mac
 .DS_Store
+
+# Figures: keep all except architecture SVGs
+figures/model_architecture*.svg

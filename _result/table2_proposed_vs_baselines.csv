@@ -1,0 +1,9 @@
+Model,Accuracy (mean±std),Macro-F1 (mean±std),Weighted-F1 (mean±std),n_splits_found
+Proposed (graph),0.9206 ± 0.0273,0.6218 ± 0.1002,0.9174 ± 0.0268,5
+Proposed (no-graph),0.8747 ± 0.0877,0.5675 ± 0.1242,0.8709 ± 0.0813,5
+Text-only baseline,0.8988 ± 0.0835,0.8768 ± 0.1114,0.8991 ± 0.0857,5
+Audio-only baseline,0.7129 ± 0.1117,0.4141 ± 0.0402,0.5976 ± 0.1432,5
+Video-only baseline,0.7129 ± 0.1117,0.4141 ± 0.0402,0.5976 ± 0.1432,5
+Text+Audio baseline,0.8411 ± 0.0883,0.8209 ± 0.0810,0.8450 ± 0.0878,5
+Text+Video baseline,0.8259 ± 0.1058,0.8089 ± 0.0962,0.8324 ± 0.1042,5
+Audio+Video baseline,0.7129 ± 0.1117,0.4141 ± 0.0402,0.5976 ± 0.1432,5
